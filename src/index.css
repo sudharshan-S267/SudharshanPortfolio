@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050b18;
+  --bg-secondary: #071126;
+  --surface-glass: rgba(9, 20, 42, 0.76);
+  --text-white: #ffffff;
+  --text-silver: #d4d4d8;
+  --text-muted: #9ca3af;
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: #60a5fa;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-white);
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-white);
+  overflow-x: clip;
+}
+
+.font-geo {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Metallic Chrome / Silver 3D Typography */
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dbeafe 38%,
+    #60a5fa 70%,
+    #1d4ed8 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(255, 255, 255, 0.14));
+}
+
+.text-chrome-extrude {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #bfdbfe 45%,
+    #3b82f6 82%,
+    #1e3a8a 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* Subtle Futuristic Glass Card */
+.glass-panel {
+  background: var(--surface-glass);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 0.3s var(--ease-cinematic), transform 0.35s var(--ease-cinematic), box-shadow 0.35s var(--ease-cinematic);
+}
+
+.glass-panel:hover {
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.48), 0 0 32px rgba(59, 130, 246, 0.2);
+}
+
+.motion-card {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.project-card-visual {
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-cinematic);
+}
+
+.project-card:hover .project-card-visual {
+  transform: perspective(1100px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
+}
+
+.project-art-image {
+  filter: saturate(0.85) hue-rotate(205deg) brightness(0.9);
+  transition: filter 500ms var(--ease-cinematic), transform 700ms var(--ease-cinematic);
+}
+
+.project-card:hover .project-art-image {
+  filter: saturate(1) hue-rotate(205deg) brightness(0.98);
+  transform: scale(1.07);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-blue-soft);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
