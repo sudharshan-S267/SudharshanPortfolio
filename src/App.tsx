@@ -149,6 +149,7 @@ export default function App() {
   const [selectedAchievement, setSelectedAchievement] = useState<AchievementItem | null>(null);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [tourActive, setTourActive] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [inboxOpen, setInboxOpen] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -1185,13 +1186,22 @@ export default function App() {
         <a className="name" href="#home">
           {PROFILE.name}
         </a>
-        <nav aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#story">Story</a>
-          <a href="#paint-me">Paint me</a>
-          <a href="#hello">Contact</a>
+        <nav id="section-nav" className={mobileNavOpen ? 'mobile-open' : ''} aria-label="Sections">
+          <a href="#work" onClick={() => setMobileNavOpen(false)}>Work</a>
+          <a href="#experience" onClick={() => setMobileNavOpen(false)}>Experience</a>
+          <a href="#story" onClick={() => setMobileNavOpen(false)}>Story</a>
+          <a href="#paint-me" onClick={() => setMobileNavOpen(false)}>Paint me</a>
+          <a href="#hello" onClick={() => setMobileNavOpen(false)}>Contact</a>
         </nav>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-controls="section-nav"
+          aria-expanded={mobileNavOpen}
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          {mobileNavOpen ? 'Close' : 'Menu'}
+        </button>
       </header>
 
       <main>

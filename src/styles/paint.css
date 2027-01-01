@@ -256,6 +256,10 @@ section {
   box-shadow: 0 1px 2px rgba(16, 20, 80, 0.2), 0 10px 26px rgba(16, 20, 80, 0.16);
 }
 
+.nav-toggle {
+  display: none;
+}
+
 /* hero */
 .hero {
   height: max(100svh, 620px);
@@ -1892,12 +1896,61 @@ input[type='range'] {
   }
 
   .bar {
-    padding: 16px var(--edge);
-    font-size: 15px;
+    padding: 12px var(--edge);
+    font-size: 14px;
+    gap: 12px;
   }
 
-  .bar nav a:nth-child(3) {
+  .bar .name {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 8px;
+    margin: -10px -8px;
+  }
+
+  .bar nav {
     display: none;
+  }
+
+  .bar nav.mobile-open {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: var(--edge);
+    right: var(--edge);
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(21, 22, 31, 0.1);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 12px 30px rgba(16, 20, 80, 0.18);
+    pointer-events: auto;
+  }
+
+  .bar nav.mobile-open a {
+    padding: 13px 6px;
+    border-bottom: 1px solid rgba(21, 22, 31, 0.1);
+  }
+
+  .bar nav.mobile-open a:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid rgba(21, 22, 31, 0.12);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
   }
 
   .hero {
@@ -1910,9 +1963,9 @@ input[type='range'] {
     position: relative;
     inset: auto;
     display: block;
-    padding: 60px var(--edge) 0;
-    font-size: 21vw;
-    height: calc(60px + 132vw);
+    padding: 68px var(--edge) 0;
+    font-size: clamp(40px, 15vw, 72px);
+    height: calc(68px + 128vw);
   }
 
   .hero h1 .paint:last-child {
@@ -1922,13 +1975,13 @@ input[type='range'] {
   }
 
   .sun {
-    top: calc(60px + 65vw);
-    width: 84vw;
+    top: calc(68px + 63vw);
+    width: 80vw;
   }
 
   .portrait {
-    top: calc(60px + 28vw);
-    width: 78vw;
+    top: calc(68px + 25vw);
+    width: 70vw;
     transform: translateX(-38%);
   }
 
